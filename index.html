@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Organizador mensual de directores de canto para la iglesia. Asigna directores a miércoles y domingos de cada mes.">
+    <title>Directores de Canto - Organización Mensual</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-icon">
+                <i class="bi bi-music-note-beamed"></i>
+            </div>
+            <h1>Directores de Canto</h1>
+            <p class="subtitle">Organización Mensual de la Iglesia</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Month Navigation -->
+        <section class="month-nav">
+            <button class="nav-btn" id="prevMonth" aria-label="Mes anterior">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <div class="month-display">
+                <i class="bi bi-calendar3"></i>
+                <span id="currentMonth"></span>
+            </div>
+            <button class="nav-btn" id="nextMonth" aria-label="Mes siguiente">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </section>
+
+        <!-- Directors Cards -->
+        <section class="directors-section">
+            <h2><i class="bi bi-people-fill"></i> Directores</h2>
+            <div class="directors-grid" id="directorsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Action Button -->
+        <section class="action-section">
+            <button class="btn-reorganize" id="btnReorganize">
+                <i class="bi bi-shuffle"></i>
+                <span>Reorganizar Aleatoriamente</span>
+            </button>
+            <p class="admin-hint"><i class="bi bi-shield-lock"></i> Solo administradores</p>
+        </section>
+
+        <!-- Calendar -->
+        <section class="calendar-section">
+            <h2><i class="bi bi-calendar-week"></i> Calendario del Mes</h2>
+            <div class="calendar-header-row">
+                <div class="cal-day-name">Dom</div>
+                <div class="cal-day-name">Lun</div>
+                <div class="cal-day-name">Mar</div>
+                <div class="cal-day-name">Mié</div>
+                <div class="cal-day-name">Jue</div>
+                <div class="cal-day-name">Vie</div>
+                <div class="cal-day-name">Sáb</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Schedule List -->
+        <section class="schedule-section">
+            <h2><i class="bi bi-list-check"></i> Programación del Mes</h2>
+            <div class="schedule-list" id="scheduleList">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><i class="bi bi-heart-fill"></i> Para la gloria de Dios</p>
+    </footer>
+
+    <!-- Modal for day detail -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <div class="modal-icon">
+                <i class="bi bi-mic-fill"></i>
+            </div>
+            <h3 id="modalDate"></h3>
+            <p class="modal-day-type" id="modalDayType"></p>
+            <div class="modal-director" id="modalDirector"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Password for Reorganize -->
+    <div class="modal-overlay" id="pwdModalOverlay" role="dialog" aria-modal="true" aria-labelledby="pwdModalTitle">
+        <div class="modal-content pwd-modal">
+            <button class="modal-close" id="pwdModalClose" aria-label="Cerrar">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <div class="modal-icon pwd-icon">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+            <h3 id="pwdModalTitle">Acceso de Administrador</h3>
+            <p class="pwd-subtitle">Ingresa la clave para reorganizar los directores</p>
+
+            <div class="pwd-field-wrap">
+                <label for="pwdInput" class="pwd-label">Contraseña</label>
+                <div class="pwd-input-row">
+                    <input
+                        type="password"
+                        id="pwdInput"
+                        class="pwd-input"
+                        placeholder="••••••••••••"
+                        maxlength="64"
+                        autocomplete="current-password"
+                        aria-describedby="pwdError"
+                    >
+                    <button class="pwd-toggle" id="pwdToggle" type="button" aria-label="Mostrar contraseña">
+                        <i class="bi bi-eye" id="pwdToggleIcon"></i>
+                    </button>
+                </div>
+                <div class="pwd-strength" id="pwdStrength"></div>
+                <p class="pwd-error" id="pwdError" role="alert" aria-live="polite"></p>
+                <p class="pwd-lockout" id="pwdLockout" role="alert" aria-live="assertive"></p>
+            </div>
+
+            <div class="pwd-attempts" id="pwdAttempts"></div>
+
+            <button class="pwd-submit" id="pwdSubmit" type="button">
+                <i class="bi bi-unlock-fill"></i>
+                <span>Verificar y Reorganizar</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
